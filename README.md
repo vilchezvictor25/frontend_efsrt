@@ -26,11 +26,17 @@ npm install
 
 ### Variables de Entorno
 
-Crear archivo `.env.local`:
+Copiar `.env.example` a `.env.local` y ajustar la URL del backend:
+
+```bash
+cp .env.example .env.local
+```
 
 ```
-NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 ```
+
+Para **Vercel**, define la misma variable (`NEXT_PUBLIC_API_URL`) en *Project Settings → Environment Variables* con la URL pública del backend, por ejemplo `https://tu-backend.onrender.com`. No incluir la barra final. El prefijo `NEXT_PUBLIC_` es obligatorio para que Next.js exponga el valor al navegador.
 
 ---
 
@@ -42,7 +48,7 @@ npm run dev
 
 Frontend disponible en **http://localhost:3000**.
 
-> **Importante:** El backend Laravel debe estar corriendo en `http://localhost:8000` para que el login funcione.
+> **Importante:** El backend Laravel debe estar disponible en la URL configurada en `NEXT_PUBLIC_API_URL` para que el login funcione.
 
 ### Iniciar ambos servidores
 
@@ -226,13 +232,12 @@ frontend_efsrt/
 
 ---
 
-## Cuentas de Prueba
+## Acceso y credenciales (integración)
 
-| Rol | Email | Contraseña |
-|-----|-------|------------|
-| Admin | admin@test.com | 1234567 |
-| Supervisor | supervisor@test.com | 1234567 |
-| Estudiante | estudiante@test.com | 1234567 |
+- Los accesos se gestionan con credenciales institucionales.
+- Al registrar **estudiantes** o **supervisores/docentes** (con correo y DNI), el sistema crea su usuario y asigna una **contraseña inicial** (DNI si es válido; en su defecto, una clave por defecto). La credencial inicial se muestra al administrador al momento del registro.
+- **Todos los usuarios** (estudiante, supervisor, admin/responsable) pueden cambiar su contraseña desde el sistema: **“Cambiar contraseña”** (requiere contraseña actual).
+- Para entornos de prueba/integración, crear usuarios mediante los módulos de administración o seeders controlados del backend, evitando credenciales de prueba públicas en la interfaz.
 
 ---
 

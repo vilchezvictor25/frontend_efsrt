@@ -12,7 +12,9 @@ function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="app-layout">
-      <HeaderNav />
+      <div className="app-sidebar-shell">
+        <HeaderNav />
+      </div>
       <main className="main-content">{children}</main>
     </div>
   );
